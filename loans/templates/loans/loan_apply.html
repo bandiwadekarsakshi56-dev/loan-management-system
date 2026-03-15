@@ -1,0 +1,81 @@
+{% extends 'loans/base.html' %}
+
+{% block title %}Apply Loan{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card shadow-lg p-4">
+
+<h3 class="text-center mb-3">Apply for a Loan</h3>
+
+<p class="text-center text-muted">Step {{ step }} of 3</p>
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-info">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<form method="post">
+{% csrf_token %}
+
+{% for field in form %}
+
+<div class="mb-3">
+
+<label class="form-label">
+
+{{ field.label }}
+
+{% if field.field.required %}
+<span style="color:red">*</span>
+{% endif %}
+
+</label>
+
+{{ field }}
+
+{% if field.errors %}
+<div class="text-danger small">
+{{ field.errors }}
+</div>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<div class="d-flex justify-content-between mt-4">
+
+{% if step > 1 %}
+<a class="btn btn-secondary" href="?step={{ step|add:-1 }}">
+Back
+</a>
+{% endif %}
+
+<button type="submit" class="btn btn-primary">
+
+{% if step == 3 %}
+Submit Loan
+{% else %}
+Next
+{% endif %}
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

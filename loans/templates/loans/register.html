@@ -1,0 +1,182 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register - LoanEase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffffff,#eaf3ff);
+color:#1e3a8a;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* BACKGROUND GLOW */
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+opacity:0.7;
+}
+
+.gradient1{
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,rgba(59,130,246,0.6),transparent);
+top:-100px;
+left:-100px;
+filter:blur(80px);
+animation:move1 12s infinite alternate;
+}
+
+.gradient2{
+position:absolute;
+width:450px;
+height:450px;
+background:radial-gradient(circle,rgba(6,182,212,0.6),transparent);
+bottom:-100px;
+right:-100px;
+filter:blur(80px);
+animation:move2 14s infinite alternate;
+}
+
+@keyframes move1{
+from{transform:translateY(0)}
+to{transform:translateY(200px)}
+}
+
+@keyframes move2{
+from{transform:translateY(0)}
+to{transform:translateY(-200px)}
+}
+
+/* REGISTER CARD */
+
+.register-box{
+width:380px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.logo{
+font-size:30px;
+font-weight:600;
+margin-bottom:25px;
+
+background:linear-gradient(90deg,#3b82f6,#22d3ee);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+-webkit-text-fill-color:transparent;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+.register-btn{
+width:100%;
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#3b82f6,#06b6d4);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.login-link{
+margin-top:15px;
+font-size:14px;
+}
+
+.login-link a{
+color:#2563eb;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="gradient1"></div>
+<div class="gradient2"></div>
+</div>
+
+<div class="register-box">
+
+<div class="logo">LoanEase</div>
+
+<h3>Create Your Account</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="input-group">
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div class="input-group">
+<input type="email" name="email" placeholder="Email" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password1" placeholder="Password" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password2" placeholder="Confirm Password" required>
+</div>
+
+<button type="submit" class="register-btn">Register</button>
+
+</form>
+
+<div class="login-link">
+Already have an account?
+<a href="/login/">Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

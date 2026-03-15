@@ -1,0 +1,784 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LoanEase - Smart Loan Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+GLOBAL RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffffff,#eaf3ff);
+color:#1e3a8a;
+overflow-x:hidden;
+}
+
+/* =========================
+FUTURISTIC BACKGROUND
+========================= */
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+opacity:0.7;
+}
+
+/* moving gradient lights */
+
+.gradient1{
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,rgba(59,130,246,0.6),transparent);
+top:-100px;
+left:-100px;
+filter:blur(80px);
+animation:move1 12s infinite alternate;
+}
+
+.gradient2{
+position:absolute;
+width:450px;
+height:450px;
+background:radial-gradient(circle,rgba(6,182,212,0.6),transparent);
+bottom:-100px;
+right:-100px;
+filter:blur(80px);
+animation:move2 14s infinite alternate;
+}
+
+.gradient3{
+position:absolute;
+width:350px;
+height:350px;
+background:radial-gradient(circle,rgba(99,102,241,0.6),transparent);
+top:300px;
+right:300px;
+filter:blur(70px);
+animation:move3 16s infinite alternate;
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes move1{
+from{transform:translateY(0)}
+to{transform:translateY(200px)}
+}
+
+@keyframes move2{
+from{transform:translateY(0)}
+to{transform:translateY(-200px)}
+}
+
+@keyframes move3{
+from{transform:translateX(0)}
+to{transform:translateX(150px)}
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 80px;
+background:white;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+position:relative;
+z-index:10;
+}
+
+.logo{
+font-size:28px;
+font-weight:600;
+background:linear-gradient(90deg,#3b82f6,#22d3ee);
+
+background-clip:text;          /* add this */
+-webkit-background-clip:text;
+
+color:transparent;             /* add this */
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1e3a8a;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#2563eb;
+}
+
+.nav-links a:hover{
+color:#2563eb;     /* blue instead of white */
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.btn{
+padding:12px 30px;
+border-radius:30px;
+background:linear-gradient(90deg,#3b82f6,#06b6d4);
+border:none;
+color:white;
+cursor:pointer;
+font-weight:500;
+box-shadow:0 4px 10px rgba(37,99,235,0.25);
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 14px rgba(37,99,235,0.35);
+}
+
+/* =========================
+HERO SECTION
+========================= */
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+
+background: url("loans\static\images\loan_bg.jpg") no-repeat center center;
+background-size: cover;
+
+}
+
+.hero h1{
+font-size:60px;
+font-weight:700;
+background:linear-gradient(90deg,#60a5fa,#22d3ee);
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:20px;
+font-size:18px;
+color:#475569;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.hero-buttons{
+margin-top:40px;
+}
+
+.hero-buttons a{
+margin:10px;
+text-decoration:none;
+}
+
+</style>
+
+<style>
+
+/* CALCULATOR */
+
+.calculator{
+padding:100px 10%;
+text-align:center;
+background:#f5f8ff;
+}
+
+.calculator-box{
+max-width:600px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+.input-group{
+margin-bottom:30px;
+}
+
+.input-group label{
+display:block;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.input-group input{
+width:100%;
+}
+
+.result-box{
+margin-top:30px;
+padding:20px;
+background:#2563eb;
+color:white;
+border-radius:10px;
+}
+
+
+/* PARALLAX */
+
+.parallax{
+height:400px;
+background-image:url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c");
+background-size:cover;
+background-attachment:fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.parallax-content{
+background:rgba(255,255,255,0.85);   /* faded white */
+padding:40px;
+border-radius:15px;
+backdrop-filter:blur(6px);           /* glass effect */
+}
+
+.parallax-content h1{
+color:#2563eb;
+}
+
+.parallax-content p{
+color:#1e3a8a;
+}
+
+.parallax-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 30px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:30px;
+box-shadow:0 8px 20px rgba(37,99,235,0.3);
+}
+
+/* ADVANCED CARDS */
+
+.advanced-features{
+padding:100px 10%;
+text-align:center;
+}
+
+.advanced-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.advanced-card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.4s;
+transform-style:preserve-3d;
+}
+
+.advanced-card:hover{
+transform:rotateY(10deg) rotateX(10deg) scale(1.05);
+box-shadow:0 30px 60px rgba(0,0,0,0.2);
+}
+
+.dark .calculator-box{
+background:#1e293b;
+color:white;
+}
+
+.dark .advanced-card{
+background:#1e293b;
+color:white;
+}
+
+</style>
+
+<style>
+
+/* FEATURES */
+
+.features{
+padding:80px 10%;
+text-align:center;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:50px;
+color:#1e3a8a;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.feature-card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.4s;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+
+/* GRAPH */
+
+.analytics{
+padding:80px 10%;
+background:#f1f5ff;
+text-align:center;
+}
+
+.graph-container{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+
+/* STATS */
+
+.stats{
+display:flex;
+justify-content:space-around;
+padding:80px 10%;
+background:linear-gradient(135deg,#2563eb,#1e3a8a);
+color:white;
+}
+
+.stat-box{
+text-align:center;
+}
+
+.stat-box h2{
+font-size:50px;
+margin-bottom:10px;
+}
+
+
+/* TESTIMONIALS */
+
+.testimonials{
+padding:80px 10%;
+text-align:center;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.testimonial-card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+
+/* FLOATING SHAPES */
+
+.floating-shapes{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.shape{
+position:absolute;
+background:#2563eb;
+opacity:0.1;
+border-radius:50%;
+animation:float 10s infinite linear;
+}
+
+.s1{
+width:150px;
+height:150px;
+top:10%;
+left:5%;
+}
+
+.s2{
+width:200px;
+height:200px;
+bottom:20%;
+right:10%;
+}
+
+.s3{
+width:100px;
+height:100px;
+top:60%;
+left:40%;
+}
+
+@keyframes float{
+0%{transform:translateY(0px)}
+50%{transform:translateY(-40px)}
+100%{transform:translateY(0px)}
+}
+
+
+/* DARK MODE */
+
+.dark{
+background:#0f172a;
+color:white;
+}
+
+.dark .feature-card,
+.dark .testimonial-card,
+.dark .graph-container{
+background:#1e293b;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background">
+
+<div class="gradient1"></div>
+<div class="gradient2"></div>
+<div class="gradient3"></div>
+
+</div>
+
+<nav class="navbar">
+
+<div class="logo">LoanEase</div>
+
+<ul class="nav-links">
+<li><a href="{% url 'loans:apply_loan' %}">Apply Loan</a></li>
+<li><a href="{% url 'loans:dashboard' %}">Dashboard</a></li>
+<li><a href="{% url 'loans:my_loans' %}">My Loans</a></li>
+</ul>
+
+<a href="/login/">
+    <button class="btn btn-primary">Login</button>
+</a>
+
+</nav>
+
+
+<section class="hero">
+
+<div>
+
+<h1>Innovating the Way You Borrow</h1>
+
+<p>
+A secure digital platform for easy loan applications and real-time tracking.
+</p>
+
+<div class="hero-buttons">
+
+<a href="{% url 'loans:apply_loan' %}"><button class="btn">Apply Loan</button></a>
+<a href="{% url 'loans:register' %}"><button class="btn">Register</button></a>
+
+</div>
+
+</div>
+
+</section>
+<!-- FEATURES SECTION -->
+<section class="features">
+
+<h2 class="section-title">Why Choose Our Loan Management System</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>⚡ Easy Loan Application</h3>
+<p>Apply for loans quickly with a simple and user-friendly application process.</p>
+</div>
+
+<div class="feature-card">
+<h3>🔐 Secure Data Protection</h3>
+<p>Your KYC documents and personal information are protected with strong security measures.</p>
+</div>
+
+<div class="feature-card">
+<h3>📊 Real-Time Application Tracking</h3>
+<p>Track the status of your loan application anytime through your personal dashboard.</p>
+</div>
+
+<div class="feature-card">
+<h3>📁 Centralized Loan Management</h3>
+<p>Manage your loan details, documents, and application status in one convenient platform.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GRAPH SECTION -->
+<section class="analytics">
+
+<h2 class="section-title">Loan Growth Analytics</h2>
+
+<div class="graph-container">
+
+<canvas id="loanChart"></canvas>
+
+</div>
+
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats">
+
+<div class="stat-box">
+<h2>{{ total_loans }}</h2>
+<p>Total Loan Applications</p>
+</div>
+
+<div class="stat-box">
+<h2>{{ approved_loans }}</h2>
+<p>Loans Approved</p>
+</div>
+
+<div class="stat-box">
+<h2>3</h2>
+<p>Loan Categories</p>
+</div>
+
+</section>
+
+
+
+<!-- FLOATING SHAPES -->
+<div class="floating-shapes">
+<div class="shape s1"></div>
+<div class="shape s2"></div>
+<div class="shape s3"></div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('loanChart');
+
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: [],
+datasets: [{
+label: 'Loans Approved',
+data: [],
+borderColor: '#2563eb',
+backgroundColor: 'rgba(37,99,235,0.1)',
+fill: true,
+tension: 0.4
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{display:false}
+}
+}
+});
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+</script>
+
+
+<!-- LOAN CALCULATOR SECTION -->
+
+<section class="calculator">
+
+<h2 class="section-title">Loan EMI Calculator</h2>
+
+<div class="calculator-box">
+
+<div class="input-group">
+<label>Loan Amount (₹)</label>
+<input type="range" id="amount" min="10000" max="1000000" value="200000" step="10000">
+<span id="amountValue">200000</span>
+</div>
+
+<div class="input-group">
+<label>Interest Rate (%)</label>
+<input type="range" id="rate" min="1" max="20" value="8">
+<span id="rateValue">8%</span>
+</div>
+
+<div class="input-group">
+<label>Tenure (Months)</label>
+<input type="range" id="time" min="1" max="120" value="24">
+<span id="timeValue">24</span>
+</div>
+
+<div class="result-box">
+<h3>Estimated EMI</h3>
+<h1 id="emiResult">₹ 0</h1>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PARALLAX SECTION -->
+
+<section class="parallax">
+
+<div class="parallax-content">
+
+<h1>Smart Loans For A Smarter Future</h1>
+
+<p>Apply online, track progress, and manage your finances with powerful tools.</p>
+
+<a href="/apply-loan" class="parallax-btn">Apply Now</a>
+
+</div>
+
+</section>
+
+
+<!-- ADVANCED FEATURE CARDS -->
+
+<section class="advanced-features">
+
+<h2 class="section-title">Powerful Platform Features</h2>
+
+<div class="advanced-grid">
+
+<div class="advanced-card">
+<h3>Digital Loan Application</h3>
+<p>Apply for loans online without lengthy paperwork or complex procedures.</p>
+</div>
+
+<div class="advanced-card">
+<h3>Real-Time Tracking</h3>
+<p>Track your loan application status with a dynamic dashboard.</p>
+</div>
+
+<div class="advanced-card">
+<h3>Loan Status Updates</h3>
+<p>Get clear updates on your loan application progress and approval status.</p>
+</div>
+
+<div class="advanced-card">
+<h3>Paperless KYC</h3>
+<p>Upload PAN & Aadhar digitally without visiting a branch.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* EMI CALCULATOR */
+
+const amount = document.getElementById("amount")
+const rate = document.getElementById("rate")
+const time = document.getElementById("time")
+
+const amountValue = document.getElementById("amountValue")
+const rateValue = document.getElementById("rateValue")
+const timeValue = document.getElementById("timeValue")
+
+const emiResult = document.getElementById("emiResult")
+
+function calculateEMI(){
+
+let P = amount.value
+let r = rate.value / 12 / 100
+let n = time.value
+
+let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1)
+
+emiResult.innerHTML = "₹ " + Math.round(emi)
+
+}
+
+amount.oninput = function(){
+amountValue.innerHTML = amount.value
+calculateEMI()
+}
+
+rate.oninput = function(){
+rateValue.innerHTML = rate.value + "%"
+calculateEMI()
+}
+
+time.oninput = function(){
+timeValue.innerHTML = time.value
+calculateEMI()
+}
+
+calculateEMI()
+
+</script>
+
+</body>
+</html>
+
